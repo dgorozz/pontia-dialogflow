@@ -1,0 +1,16 @@
+[project]
+name = "dialogflow-webhook"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "faster-whisper>=1.2.1",
+    "google-cloud-dialogflow>=2.47.0",
+    "numpy>=2.4.4",
+    "piper-tts>=1.4.2",
+    "sounddevice>=0.5.5",
+    "soundfile>=0.13.1",
+    "uvicorn>=0.46.0",
+]
