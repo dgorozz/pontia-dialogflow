@@ -1,4 +1,4 @@
-# Pontia - VoinceBot
+# Pontia - VoiceBot
 
 Este es el repositorio de la práctica del módulo "Herramientas de IA Clásica" del Máster de IA, Cloud Computing y DevOps de Pontia.
 
