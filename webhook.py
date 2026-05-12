@@ -48,13 +48,6 @@ async def dialogflow_webhook(request: Request):
     intent_name = query_result.get("intent", {}).get("displayName", "").strip()
     parameters = query_result.get("parameters", {})
 
-    print(query_result)
-    print(intent_name)
-    print(parameters)
-
-    session = req.get("session", {})
-    print(session)
-
     if intent_name == "confirm_appointment":
         return create_appointment(query_result)
     elif intent_name == "get_vaccune_state_get_pet_name":
@@ -114,7 +107,6 @@ def get_vaccine_state(params: dict) -> JSONResponse:
             f"Si es la primera visita, podemos revisarlo en consulta."
         )
 
-    # Calculamos cuánto hace desde la última vacuna
     try:
         last_date = datetime.datetime.strptime(history[-1], "%Y-%m-%d")
         days_since = (datetime.datetime.now() - last_date).days

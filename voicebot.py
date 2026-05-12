@@ -132,7 +132,7 @@ def main():
 
     while True:
         try:
-            cmd = input("[ Press ENTER to speak, or 'q' to quit ] ").strip().lower()
+            cmd = input("[ Press ENTER to speak, 'w' to write or 'q' to quit ] ").strip().lower()
         except (KeyboardInterrupt, EOFError):
             print("\n👋 Bye!")
             break
@@ -141,13 +141,17 @@ def main():
             print("👋 Bye!")
             break
 
-        transcript = bot.listen()
-        if not transcript:
+        if cmd == "w":
+            inp = input().strip()
+        else:
+            inp = bot.listen()
+
+        if not inp:
             print("⚠️  No speech detected, try again.\n")
             continue
 
-        print(f"You: {transcript}")
-        result = bot.detect_intent(transcript)
+        print(f"You: {inp}")
+        result = bot.detect_intent(inp)
 
         print(f"\n  Intent:     {result['intent']} (confidence: {result['confidence']:.2f})")
         if result["parameters"]:
